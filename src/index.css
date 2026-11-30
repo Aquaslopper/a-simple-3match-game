@@ -1,0 +1,1015 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --gold-1: #f8e7b5;
+  --gold-2: #edc770;
+  --gold-3: #b98535;
+  --ink: rgba(10, 14, 23, 0.88);
+  --teal-1: #b9ffff;
+  --teal-2: #5fe2df;
+  --teal-3: #2b788d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  font-family: 'Cinzel', serif;
+  background: #090710;
+  color: white;
+}
+
+button {
+  font: inherit;
+}
+
+.neo-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 200, 170, 0.22), transparent 32%),
+    linear-gradient(180deg, #2d1b37 0%, #14243e 38%, #0e2033 66%, #180f26 100%);
+}
+
+.neo-bg,
+.neo-bg-overlay,
+.neo-bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.neo-bg {
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.12) contrast(1.05) brightness(0.92);
+  transform: scale(1.04);
+}
+
+.neo-bg-overlay {
+  background:
+    radial-gradient(circle at 50% 54%, transparent 20%, rgba(3, 5, 12, 0.18) 52%, rgba(3, 5, 12, 0.6) 100%),
+    linear-gradient(180deg, rgba(20, 10, 22, 0.54), rgba(7, 13, 24, 0.15) 22%, rgba(6, 8, 14, 0.3) 64%, rgba(5, 7, 14, 0.72) 100%);
+  backdrop-filter: blur(1px);
+}
+
+.neo-bloom {
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: bloomDrift 16s ease-in-out infinite;
+}
+
+.neo-bloom-a {
+  background: radial-gradient(circle, rgba(255, 185, 145, 0.42), transparent 62%);
+  width: 38vw;
+  height: 38vw;
+  top: -8vw;
+  right: -6vw;
+}
+
+.neo-bloom-b {
+  background: radial-gradient(circle, rgba(92, 216, 234, 0.24), transparent 60%);
+  width: 32vw;
+  height: 32vw;
+  left: -6vw;
+  bottom: -4vw;
+  animation-delay: -4s;
+}
+
+.neo-bloom-c {
+  background: radial-gradient(circle, rgba(255, 215, 147, 0.2), transparent 58%);
+  width: 26vw;
+  height: 26vw;
+  left: 34vw;
+  top: 18vh;
+  animation-delay: -9s;
+}
+
+.neo-game-shell {
+  position: relative;
+  width: min(1720px, 100%);
+  height: 100%;
+  margin: 0 auto;
+  padding: 18px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.neo-topbar {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 22px;
+}
+
+.neo-level-banner,
+.neo-score-plaque,
+.neo-combo-plaque,
+.neo-kyoto-banner,
+.neo-goal-card,
+.neo-callout,
+.neo-power-orb {
+  position: relative;
+  background: linear-gradient(180deg, rgba(16, 27, 39, 0.92), rgba(8, 12, 20, 0.94));
+  border: 1px solid rgba(240, 206, 140, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(74, 224, 223, 0.14) inset,
+    0 0 22px rgba(48, 226, 231, 0.12),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+.neo-level-banner::before,
+.neo-score-plaque::before,
+.neo-combo-plaque::before,
+.neo-kyoto-banner::before,
+.neo-goal-card::before,
+.neo-callout::before,
+.neo-power-orb::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid rgba(139, 233, 231, 0.08);
+  pointer-events: none;
+}
+
+.neo-level-banner {
+  min-width: 118px;
+  padding: 18px 16px 20px;
+  clip-path: polygon(12% 0, 88% 0, 100% 0, 100% 83%, 50% 100%, 0 83%, 0 0);
+  text-align: center;
+}
+
+.neo-plaque-text {
+  font-size: 0.8rem;
+  letter-spacing: 0.34em;
+  color: rgba(248, 222, 171, 0.92);
+}
+
+.neo-level-value,
+.neo-score-value,
+.neo-combo-value,
+.neo-callout-combo {
+  background: linear-gradient(180deg, #fff8db, #ffd57f 46%, #f3b954 76%, #fff0b2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 18px rgba(255, 210, 132, 0.18);
+}
+
+.neo-level-value {
+  font-size: clamp(2.2rem, 4vw, 4.5rem);
+  line-height: 0.95;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.neo-kanji-label {
+  margin-top: 10px;
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  color: rgba(255, 241, 212, 0.92);
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.neo-sub-label,
+.neo-best-label,
+.neo-spirit-text,
+.neo-mini-vertical,
+.neo-board-subtitle,
+.neo-footer-line,
+.neo-footer-en,
+.neo-power-label,
+.neo-moves-left {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.neo-sub-label {
+  font-size: 0.64rem;
+  margin-top: 8px;
+  color: rgba(239, 214, 165, 0.76);
+}
+
+.neo-score-combo-wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 14px;
+  align-items: start;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.neo-score-plaque,
+.neo-combo-plaque {
+  border-radius: 28px;
+  padding: 14px 22px 12px;
+}
+
+.neo-score-plaque {
+  min-height: 108px;
+  text-align: center;
+}
+
+.neo-score-value {
+  font-size: clamp(2.1rem, 3.5vw, 4rem);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.neo-best-label {
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: rgba(249, 224, 186, 0.8);
+}
+
+.neo-combo-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.neo-combo-value {
+  font-size: clamp(2rem, 3vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.neo-sword-meter {
+  position: relative;
+  height: 18px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(41, 56, 71, 0.8), rgba(9, 11, 19, 0.88));
+  border: 1px solid rgba(243, 198, 120, 0.32);
+  overflow: hidden;
+}
+
+.neo-sword-fill {
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(255, 169, 56, 0.95), rgba(255, 214, 110, 0.95) 55%, rgba(255, 245, 191, 0.95));
+  box-shadow: 0 0 20px rgba(255, 184, 77, 0.45);
+}
+
+.neo-sword-tip {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 72px;
+  height: 5px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.4), rgba(255,255,255,0));
+}
+
+.neo-spirit-text {
+  margin-top: 10px;
+  font-size: 0.6rem;
+  color: rgba(228, 219, 195, 0.78);
+}
+
+.neo-moves-left {
+  margin-top: 7px;
+  font-size: 0.66rem;
+  color: rgba(122, 240, 232, 0.8);
+}
+
+.neo-kyoto-banner {
+  min-width: 112px;
+  min-height: 160px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+}
+
+.neo-kanji-vertical,
+.neo-side-jp,
+.neo-mobile-side-copy {
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.neo-kanji-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: clamp(2rem, 3.2vw, 3.4rem);
+  line-height: 0.95;
+  color: rgba(255, 205, 140, 0.96);
+  text-shadow: 0 0 24px rgba(255, 178, 92, 0.28);
+}
+
+.neo-mini-vertical {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: rgba(242, 225, 198, 0.72);
+}
+
+.neo-stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 170px auto 180px;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+.neo-stage.is-mobile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.neo-board-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.neo-board-title-wrap {
+  text-align: center;
+}
+
+.neo-board-title {
+  font-size: 1.3rem;
+  color: rgba(251, 235, 203, 0.92);
+  letter-spacing: 0.42em;
+}
+
+.neo-board-subtitle {
+  font-size: 0.62rem;
+  color: rgba(233, 216, 193, 0.68);
+  margin-top: 2px;
+}
+
+.neo-board-wrap {
+  position: relative;
+}
+
+.neo-board-frame {
+  position: relative;
+  border-radius: 34px;
+  background:
+    linear-gradient(180deg, rgba(32, 53, 70, 0.5), rgba(11, 25, 35, 0.76)),
+    radial-gradient(circle at 50% 10%, rgba(145, 255, 244, 0.2), transparent 30%),
+    linear-gradient(135deg, rgba(90, 214, 231, 0.26), rgba(255, 227, 164, 0.14));
+  border: 2px solid rgba(255, 215, 142, 0.44);
+  box-shadow:
+    0 0 0 2px rgba(102, 240, 232, 0.08) inset,
+    0 0 36px rgba(91, 226, 231, 0.18),
+    0 0 90px rgba(255, 202, 121, 0.08),
+    inset 0 0 45px rgba(58, 188, 201, 0.1);
+}
+
+.neo-board-rim {
+  position: absolute;
+  inset: 8px;
+  border-radius: 28px;
+  border: 1px solid rgba(166, 255, 252, 0.2);
+  box-shadow: inset 0 0 24px rgba(76, 233, 227, 0.1);
+  pointer-events: none;
+}
+
+.neo-board-pattern {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  height: 28px;
+  opacity: 0.55;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15px 30px, transparent 14px, rgba(240, 205, 128, 0.4) 15px, rgba(240, 205, 128, 0.4) 16px, transparent 17px) 0 0/30px 16px,
+    radial-gradient(circle at 0 30px, transparent 14px, rgba(240, 205, 128, 0.34) 15px, rgba(240, 205, 128, 0.34) 16px, transparent 17px) 15px 0/30px 16px;
+}
+
+.neo-board-pattern.top {
+  top: 10px;
+}
+
+.neo-board-pattern.bottom {
+  bottom: 10px;
+  transform: scaleY(-1);
+}
+
+.neo-board-grid {
+  position: relative;
+  display: grid;
+  z-index: 2;
+}
+
+.neo-trails {
+  position: absolute;
+  inset: -6% -9% -10%;
+  pointer-events: none;
+  opacity: 0.62;
+  mix-blend-mode: screen;
+  animation: trailFloat 9s ease-in-out infinite;
+}
+
+.neo-trails.active {
+  opacity: 0.95;
+}
+
+.neo-goals-side,
+.neo-goals-rail-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.neo-goals-side {
+  align-items: flex-end;
+}
+
+.neo-goals-rail-mobile {
+  position: absolute;
+  top: 16%;
+}
+
+.neo-goal-card {
+  width: 128px;
+  min-height: 74px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.neo-goal-card.compact {
+  width: 58px;
+  min-height: 58px;
+  border-radius: 18px;
+  padding: 7px 4px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.neo-goal-card.done {
+  box-shadow:
+    0 0 0 1px rgba(142, 255, 231, 0.2) inset,
+    0 0 20px rgba(105, 255, 229, 0.18),
+    0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.neo-goal-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255, 233, 194, 0.22);
+  font-size: 1.45rem;
+}
+
+.neo-goal-card.compact .neo-goal-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.neo-goal-count {
+  color: rgba(251, 238, 209, 0.92);
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+}
+
+.neo-goal-card.compact .neo-goal-count {
+  font-size: 0.7rem;
+}
+
+.neo-callout {
+  border-radius: 24px;
+  padding: 20px 18px;
+  text-align: right;
+}
+
+.neo-callout.mobile {
+  position: absolute;
+  top: 29%;
+  padding: 12px 8px;
+  border-radius: 18px;
+}
+
+.neo-callout-title {
+  font-size: clamp(1.1rem, 2vw, 2.2rem);
+  color: rgba(255, 224, 162, 0.96);
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.neo-callout-combo {
+  margin-top: 2px;
+  font-size: clamp(2.2rem, 4vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.neo-callout-combo span {
+  font-size: 0.4em;
+  letter-spacing: 0.1em;
+}
+
+.neo-callout-points {
+  margin-top: 14px;
+  font-size: 1rem;
+  color: rgba(255, 240, 208, 0.9);
+  line-height: 1.55;
+}
+
+.neo-callout.mobile .neo-callout-points {
+  margin-top: 8px;
+  font-size: 0.72rem;
+}
+
+.neo-callout-foot {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: rgba(255, 229, 181, 0.82);
+  letter-spacing: 0.12em;
+}
+
+.neo-callout.mobile .neo-callout-title {
+  font-size: 0.95rem;
+}
+
+.neo-callout.mobile .neo-callout-combo {
+  font-size: 2rem;
+}
+
+.neo-callout.mobile .neo-callout-foot {
+  font-size: 0.62rem;
+}
+
+.neo-powers-row {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: flex-end;
+  padding-top: 8px;
+}
+
+.neo-power-orb {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.16), transparent 28%),
+    linear-gradient(180deg, rgba(27, 42, 56, 0.92), rgba(14, 17, 29, 0.96));
+  border: 2px solid rgba(240, 206, 140, 0.46);
+  box-shadow:
+    0 0 0 2px rgba(78, 241, 235, 0.12) inset,
+    0 0 24px rgba(255, 191, 101, 0.16),
+    inset 0 0 28px rgba(99, 233, 233, 0.1);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.neo-power-orb:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow:
+    0 0 0 2px rgba(78, 241, 235, 0.18) inset,
+    0 0 30px rgba(255, 191, 101, 0.22),
+    inset 0 0 34px rgba(99, 233, 233, 0.14);
+}
+
+.neo-power-orb.disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.neo-power-kanji {
+  font-size: 2.35rem;
+  color: rgba(255, 224, 155, 0.95);
+  font-family: 'Noto Sans JP', sans-serif;
+  text-shadow: 0 0 18px rgba(255, 189, 90, 0.25);
+}
+
+.neo-power-count {
+  margin-top: 1px;
+  font-size: 1.1rem;
+  color: rgba(255, 244, 220, 0.92);
+}
+
+.neo-power-label {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: rgba(243, 227, 199, 0.85);
+}
+
+.neo-footer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  text-align: center;
+  padding-bottom: 2px;
+}
+
+.neo-footer-line {
+  font-size: 0.72rem;
+  color: rgba(250, 235, 204, 0.6);
+}
+
+.neo-footer-bottom {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.neo-footer-jp {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1.6rem;
+  color: rgba(255, 244, 224, 0.9);
+}
+
+.neo-footer-en {
+  font-size: 0.7rem;
+  color: rgba(240, 223, 191, 0.74);
+}
+
+.neo-side-copy {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: rgba(255, 238, 210, 0.78);
+}
+
+.neo-side-copy-left {
+  left: 26px;
+}
+
+.neo-side-copy-right {
+  right: 26px;
+}
+
+.neo-side-jp {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.neo-side-jp.slim {
+  font-size: 1.7rem;
+}
+
+.neo-side-en {
+  font-size: 0.84rem;
+  letter-spacing: 0.22em;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.neo-mobile-side-copy {
+  position: absolute;
+  top: 18%;
+  z-index: 2;
+  font-size: 1.3rem;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  color: rgba(255, 241, 217, 0.55);
+}
+
+.neo-mobile-side-copy.left {
+  left: 6px;
+}
+
+.neo-mobile-side-copy.right {
+  right: 6px;
+}
+
+.neo-score-popup {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  font-weight: 800;
+  color: rgba(255, 236, 177, 0.98);
+  text-shadow: 0 0 18px rgba(255, 192, 87, 0.55), 0 2px 12px rgba(0,0,0,0.45);
+}
+
+.neo-gem-cell {
+  position: relative;
+  border: 1px solid rgba(255, 238, 198, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  appearance: none;
+  display: block;
+  padding: 0;
+}
+
+.neo-gem-frame,
+.neo-gem-core,
+.neo-gem-art,
+.neo-gem-shine,
+.neo-gem-flash {
+  position: absolute;
+  inset: 0;
+}
+
+.neo-gem-frame {
+  inset: 2px;
+  border-radius: 11px;
+  opacity: 0.7;
+}
+
+.neo-gem-core {
+  inset: 5px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 25%, rgba(255,255,255,0.12), transparent 44%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.neo-gem-art {
+  inset: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 7px rgba(0,0,0,0.35));
+}
+
+.neo-gem-shine {
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.24), transparent 38%, transparent 62%, rgba(255,255,255,0.08));
+}
+
+.neo-gem-flash {
+  background: radial-gradient(circle, rgba(255,255,255,0.74), rgba(255,255,255,0.1) 62%, transparent 80%);
+}
+
+.gem-cell {
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gem-cell:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.08);
+}
+
+.gem-selected {
+  animation: selectedPulse 0.9s ease-in-out infinite;
+}
+
+.gem-hint {
+  animation: hintPulse 0.95s ease-in-out infinite;
+}
+
+.gem-matched {
+  animation: matchBurst 0.45s ease-out forwards;
+}
+
+.gem-new {
+  animation: gemSpawn 0.34s ease-out forwards;
+}
+
+.gem-inner-glow::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 28% 18%, rgba(255,255,255,0.18), transparent 40%);
+  pointer-events: none;
+}
+
+.score-popup {
+  animation: scoreLift 1s ease-out forwards;
+}
+
+.combo-text {
+  animation: comboFlash 0.55s ease-out forwards;
+}
+
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 8;
+}
+
+@keyframes scoreLift {
+  0% { opacity: 0; transform: translate(-50%, -20px) scale(0.7); }
+  20% { opacity: 1; transform: translate(-50%, -32px) scale(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -88px) scale(0.9); }
+}
+
+@keyframes comboFlash {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes selectedPulse {
+  0%, 100% { transform: scale(1.01); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes hintPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(255,255,255,0.16); }
+  50% { box-shadow: 0 0 28px rgba(255,255,255,0.38), 0 0 40px rgba(255, 208, 126, 0.32); }
+}
+
+@keyframes matchBurst {
+  0% { transform: scale(1); filter: brightness(1); }
+  60% { transform: scale(1.16); filter: brightness(1.3); }
+  100% { transform: scale(0.5); opacity: 0; filter: brightness(1.7); }
+}
+
+@keyframes gemSpawn {
+  0% { transform: scale(0.75); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes trailFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes bloomDrift {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(12px,-10px,0) scale(1.06); }
+}
+
+@keyframes petal-fall-1 {
+  0% { transform: translate(0, -12vh) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translate(90px, 110vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes petal-fall-2 {
+  0% { transform: translate(0, -12vh) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.75; }
+  100% { transform: translate(-85px, 110vh) rotate(-520deg); opacity: 0; }
+}
+
+@keyframes petal-fall-3 {
+  0% { transform: translate(0, -12vh) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.8; }
+  100% { transform: translate(52px, 110vh) rotate(420deg); opacity: 0; }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .neo-game-shell {
+    padding: 10px 8px 10px;
+  }
+
+  .neo-topbar {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .neo-level-banner {
+    min-width: 70px;
+    padding: 10px 8px 12px;
+  }
+
+  .neo-level-value {
+    font-size: 2.2rem;
+  }
+
+  .neo-kanji-label {
+    font-size: 1rem;
+    margin-top: 6px;
+  }
+
+  .neo-sub-label,
+  .neo-best-label,
+  .neo-spirit-text,
+  .neo-mini-vertical,
+  .neo-moves-left,
+  .neo-board-subtitle,
+  .neo-footer-line,
+  .neo-footer-en,
+  .neo-power-label {
+    letter-spacing: 0.14em;
+  }
+
+  .neo-score-combo-wrap {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    max-width: none;
+  }
+
+  .neo-score-plaque,
+  .neo-combo-plaque {
+    border-radius: 20px;
+    padding: 10px 12px 9px;
+  }
+
+  .neo-score-value {
+    font-size: 1.9rem;
+  }
+
+  .neo-kyoto-banner {
+    min-width: 68px;
+    min-height: 118px;
+    border-radius: 16px;
+    padding: 10px 6px;
+  }
+
+  .neo-kanji-vertical {
+    font-size: 1.55rem;
+  }
+
+  .neo-mini-vertical {
+    font-size: 0.58rem;
+    line-height: 1.45;
+  }
+
+  .neo-board-title {
+    font-size: 0.9rem;
+    letter-spacing: 0.28em;
+  }
+
+  .neo-powers-row {
+    gap: 10px;
+    width: 100%;
+  }
+
+  .neo-power-orb {
+    width: 64px;
+    height: 64px;
+  }
+
+  .neo-power-kanji {
+    font-size: 1.35rem;
+  }
+
+  .neo-power-count {
+    font-size: 0.78rem;
+  }
+
+  .neo-power-label {
+    font-size: 0.48rem;
+    margin-top: 3px;
+  }
+
+  .neo-footer-line {
+    font-size: 0.48rem;
+  }
+
+  .neo-footer-bottom {
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .neo-footer-jp {
+    font-size: 0.95rem;
+  }
+
+  .neo-footer-en {
+    font-size: 0.42rem;
+  }
+}
