@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import GameBoard from './components/GameBoard';
-import Petals from './components/Petals';
 import Sparkles from './components/Sparkles';
 import desktopBg from './assets/neo-kyoto-desktop.jpg';
 import mobileBg from './assets/neo-kyoto-mobile.jpg';
@@ -23,11 +22,7 @@ export default function App() {
         style={{ backgroundImage: `url(${bg})` }}
       />
       <div className="neo-bg-overlay" />
-      <div className="neo-bloom neo-bloom-a" />
-      <div className="neo-bloom neo-bloom-b" />
-      <div className="neo-bloom neo-bloom-c" />
 
-      <Petals />
       <Sparkles />
 
       <section className="relative z-10 h-full w-full">

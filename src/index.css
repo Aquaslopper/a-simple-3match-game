@@ -48,58 +48,26 @@ button {
 }
 
 .neo-bg,
-.neo-bg-overlay,
-.neo-bloom {
+.neo-bg-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
+/* Static background: no transform, no filter, no animation.
+   Filter pulled back to brightness only (CPU cost), and applied to the
+   overlay-free image. Blur/saturation should be baked into the JPEG. */
 .neo-bg {
   background-size: cover;
   background-position: center;
-  filter: saturate(1.14) contrast(1.06) brightness(0.9);
-  transform: scale(1.04);
-  animation: bgSlowBreath 24s ease-in-out infinite;
+  background-repeat: no-repeat;
+  filter: brightness(0.9);
 }
 
 .neo-bg-overlay {
   background:
     radial-gradient(circle at 50% 54%, transparent 20%, rgba(3, 5, 12, 0.2) 52%, rgba(3, 5, 12, 0.65) 100%),
     linear-gradient(180deg, rgba(20, 10, 22, 0.56), rgba(7, 13, 24, 0.16) 22%, rgba(6, 8, 14, 0.32) 64%, rgba(5, 7, 14, 0.76) 100%);
-  backdrop-filter: blur(1px);
-}
-
-.neo-bloom {
-  filter: blur(70px);
-  opacity: 0.55;
-  animation: bloomDrift 16s ease-in-out infinite;
-}
-
-.neo-bloom-a {
-  background: radial-gradient(circle, rgba(255, 185, 145, 0.42), transparent 62%);
-  width: 38vw;
-  height: 38vw;
-  top: -8vw;
-  right: -6vw;
-}
-
-.neo-bloom-b {
-  background: radial-gradient(circle, rgba(92, 216, 234, 0.24), transparent 60%);
-  width: 32vw;
-  height: 32vw;
-  left: -6vw;
-  bottom: -4vw;
-  animation-delay: -4s;
-}
-
-.neo-bloom-c {
-  background: radial-gradient(circle, rgba(255, 215, 147, 0.2), transparent 58%);
-  width: 26vw;
-  height: 26vw;
-  left: 34vw;
-  top: 18vh;
-  animation-delay: -9s;
 }
 
 .neo-game-shell {
@@ -386,6 +354,8 @@ button {
   gap: 20px;
   flex: 1;
   min-height: 0;
+  /* board shrinks before the power row gets pushed out of the shell */
+  overflow: hidden;
 }
 
 .neo-stage.is-mobile {
@@ -755,14 +725,18 @@ button {
   width: 100%;
   display: flex;
   justify-content: center;
-  gap: 18px;
+  gap: var(--orb-gap, clamp(8px, 1.1vw, 18px));
   align-items: flex-end;
   padding-top: 4px;
+  /* Orbs scale with the window instead of sitting at a fixed size */
+  --orb-size: clamp(58px, 7.4vh, 96px);
+  --orb-gap: clamp(8px, 1.1vw, 18px);
 }
 
 .neo-power-orb {
-  width: 104px;
-  height: 104px;
+  width: var(--orb-size, 96px);
+  height: var(--orb-size, 96px);
+  flex: 0 0 auto;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -799,7 +773,7 @@ button {
 }
 
 .neo-power-kanji {
-  font-size: 2.15rem;
+  font-size: calc(var(--orb-size, 96px) * 0.34);
   color: rgba(255, 224, 155, 0.96);
   font-family: 'Noto Sans JP', sans-serif;
   text-shadow: 0 0 18px rgba(255, 189, 90, 0.28);
@@ -807,13 +781,13 @@ button {
 
 .neo-power-count {
   margin-top: 1px;
-  font-size: 1.02rem;
+  font-size: calc(var(--orb-size, 96px) * 0.16);
   color: rgba(255, 244, 220, 0.92);
 }
 
 .neo-power-label {
   margin-top: 4px;
-  font-size: 0.72rem;
+  font-size: clamp(0.44rem, calc(var(--orb-size, 96px) * 0.11), 0.72rem);
   color: rgba(243, 227, 199, 0.85);
 }
 
@@ -980,20 +954,12 @@ button {
   object-fit: cover;
   display: block;
   transform-origin: center;
-  animation: iconIdleBreath 4.2s ease-in-out var(--idle-delay, 0s) infinite;
   transition: transform 0.22s ease, filter 0.22s ease;
 }
 
 .neo-gem-cell:hover .neo-gem-img {
   transform: scale(1.09);
   filter: brightness(1.12) saturate(1.1);
-}
-
-.neo-gem-vignette {
-  position: absolute;
-  inset: 0;
-  border-radius: 10px;
-  pointer-events: none;
 }
 
 .neo-gem-corner {
@@ -1019,24 +985,6 @@ button {
   border-bottom: 1.5px solid rgba(255, 236, 179, 0.75);
   border-right: 1.5px solid rgba(255, 236, 179, 0.75);
   border-bottom-right-radius: 3px;
-}
-
-.neo-gem-kanji-badge {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  z-index: 5;
-  padding: 0px 3.5px;
-  border-radius: 5px;
-  font-family: 'Noto Sans JP', sans-serif;
-  font-size: 0.56rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: rgba(255, 245, 214, 0.94);
-  background: rgba(10, 12, 22, 0.76);
-  border: 1px solid rgba(255, 225, 160, 0.4);
-  backdrop-filter: blur(2px);
-  pointer-events: none;
 }
 
 .neo-gem-shine {
@@ -1149,12 +1097,6 @@ button {
 
 .combo-text {
   animation: comboFlash 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.petal {
-  position: fixed;
-  pointer-events: none;
-  z-index: 8;
 }
 
 /* Stage Cleared & Out of Moves Modals */
@@ -1374,11 +1316,6 @@ button {
   80% { transform: translate3d(5px, 0, 0) rotate(2deg); }
 }
 
-@keyframes iconIdleBreath {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.045); }
-}
-
 @keyframes selectRingGlow {
   0%, 100% { opacity: 0.75; transform: scale(0.98); }
   50% { opacity: 1; transform: scale(1.02); }
@@ -1437,11 +1374,6 @@ button {
   }
 }
 
-@keyframes bgSlowBreath {
-  0%, 100% { transform: scale(1.04) translate3d(0, 0, 0); }
-  50% { transform: scale(1.07) translate3d(-6px, -4px, 0); }
-}
-
 @keyframes scoreLift {
   0% { opacity: 0; transform: translate(-50%, -10px) scale(0.7); }
   20% { opacity: 1; transform: translate(-50%, -28px) scale(1.08); }
@@ -1477,32 +1409,6 @@ button {
 @keyframes trailFloat {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
   50% { transform: translateY(-8px) rotate(1deg); }
-}
-
-@keyframes bloomDrift {
-  0%, 100% { transform: translate3d(0,0,0) scale(1); }
-  50% { transform: translate3d(12px,-10px,0) scale(1.06); }
-}
-
-@keyframes petal-fall-1 {
-  0% { transform: translate(0, -12vh) rotate(0deg); opacity: 0; }
-  12% { opacity: 0.9; }
-  50% { transform: translate(45px, 50vh) rotate(340deg); }
-  100% { transform: translate(95px, 110vh) rotate(720deg); opacity: 0; }
-}
-
-@keyframes petal-fall-2 {
-  0% { transform: translate(0, -12vh) rotate(0deg); opacity: 0; }
-  12% { opacity: 0.78; }
-  50% { transform: translate(-42px, 50vh) rotate(-260deg); }
-  100% { transform: translate(-88px, 110vh) rotate(-520deg); opacity: 0; }
-}
-
-@keyframes petal-fall-3 {
-  0% { transform: translate(0, -12vh) rotate(0deg); opacity: 0; }
-  12% { opacity: 0.85; }
-  50% { transform: translate(28px, 50vh) rotate(210deg); }
-  100% { transform: translate(56px, 110vh) rotate(420deg); opacity: 0; }
 }
 
 ::-webkit-scrollbar {
@@ -1584,25 +1490,12 @@ button {
   }
 
   .neo-powers-row {
-    gap: 9px;
+    --orb-size: clamp(42px, 8vh, 62px);
+    --orb-gap: clamp(5px, 1.6vw, 9px);
     width: 100%;
   }
 
-  .neo-power-orb {
-    width: 62px;
-    height: 62px;
-  }
-
-  .neo-power-kanji {
-    font-size: 1.3rem;
-  }
-
-  .neo-power-count {
-    font-size: 0.75rem;
-  }
-
   .neo-power-label {
-    font-size: 0.46rem;
     margin-top: 2px;
   }
 
