@@ -16,6 +16,7 @@
   margin: 0;
   padding: 0;
   -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 html,
@@ -57,14 +58,15 @@ button {
 .neo-bg {
   background-size: cover;
   background-position: center;
-  filter: saturate(1.12) contrast(1.05) brightness(0.92);
+  filter: saturate(1.14) contrast(1.06) brightness(0.9);
   transform: scale(1.04);
+  animation: bgSlowBreath 24s ease-in-out infinite;
 }
 
 .neo-bg-overlay {
   background:
-    radial-gradient(circle at 50% 54%, transparent 20%, rgba(3, 5, 12, 0.18) 52%, rgba(3, 5, 12, 0.6) 100%),
-    linear-gradient(180deg, rgba(20, 10, 22, 0.54), rgba(7, 13, 24, 0.15) 22%, rgba(6, 8, 14, 0.3) 64%, rgba(5, 7, 14, 0.72) 100%);
+    radial-gradient(circle at 50% 54%, transparent 20%, rgba(3, 5, 12, 0.2) 52%, rgba(3, 5, 12, 0.65) 100%),
+    linear-gradient(180deg, rgba(20, 10, 22, 0.56), rgba(7, 13, 24, 0.16) 22%, rgba(6, 8, 14, 0.32) 64%, rgba(5, 7, 14, 0.76) 100%);
   backdrop-filter: blur(1px);
 }
 
@@ -105,7 +107,7 @@ button {
   width: min(1720px, 100%);
   height: 100%;
   margin: 0 auto;
-  padding: 18px 18px 12px;
+  padding: 16px 18px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -130,12 +132,12 @@ button {
 .neo-callout,
 .neo-power-orb {
   position: relative;
-  background: linear-gradient(180deg, rgba(16, 27, 39, 0.92), rgba(8, 12, 20, 0.94));
-  border: 1px solid rgba(240, 206, 140, 0.4);
+  background: linear-gradient(180deg, rgba(16, 27, 39, 0.92), rgba(8, 12, 20, 0.95));
+  border: 1px solid rgba(240, 206, 140, 0.44);
   box-shadow:
     0 0 0 1px rgba(74, 224, 223, 0.14) inset,
     0 0 22px rgba(48, 226, 231, 0.12),
-    0 10px 30px rgba(0, 0, 0, 0.35);
+    0 10px 30px rgba(0, 0, 0, 0.38);
   backdrop-filter: blur(12px);
 }
 
@@ -156,13 +158,13 @@ button {
 
 .neo-level-banner {
   min-width: 118px;
-  padding: 18px 16px 20px;
+  padding: 16px 16px 20px;
   clip-path: polygon(12% 0, 88% 0, 100% 0, 100% 83%, 50% 100%, 0 83%, 0 0);
   text-align: center;
 }
 
 .neo-plaque-text {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 0.34em;
   color: rgba(248, 222, 171, 0.92);
 }
@@ -178,15 +180,15 @@ button {
 }
 
 .neo-level-value {
-  font-size: clamp(2.2rem, 4vw, 4.5rem);
+  font-size: clamp(2.2rem, 3.8vw, 4.2rem);
   line-height: 0.95;
   font-weight: 800;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .neo-kanji-label {
-  margin-top: 10px;
-  font-size: clamp(1.3rem, 2vw, 2rem);
+  margin-top: 8px;
+  font-size: clamp(1.25rem, 1.9vw, 1.9rem);
   color: rgba(255, 241, 212, 0.92);
   font-family: 'Noto Sans JP', sans-serif;
 }
@@ -200,47 +202,49 @@ button {
 .neo-footer-en,
 .neo-power-label,
 .neo-moves-left {
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 .neo-sub-label {
-  font-size: 0.64rem;
-  margin-top: 8px;
+  font-size: 0.62rem;
+  margin-top: 6px;
   color: rgba(239, 214, 165, 0.76);
 }
 
 .neo-score-combo-wrap {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1.05fr 1.05fr;
   gap: 14px;
-  align-items: start;
-  max-width: 860px;
+  align-items: stretch;
+  max-width: 880px;
   margin: 0 auto;
 }
 
 .neo-score-plaque,
 .neo-combo-plaque {
-  border-radius: 28px;
-  padding: 14px 22px 12px;
+  border-radius: 26px;
+  padding: 13px 22px 11px;
 }
 
 .neo-score-plaque {
-  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-align: center;
 }
 
 .neo-score-value {
-  font-size: clamp(2.1rem, 3.5vw, 4rem);
-  line-height: 1.02;
+  font-size: clamp(2rem, 3.3vw, 3.7rem);
+  line-height: 1.04;
   font-weight: 700;
   letter-spacing: 0.04em;
   margin-top: 2px;
 }
 
 .neo-best-label {
-  margin-top: 8px;
-  font-size: 0.74rem;
+  margin-top: 6px;
+  font-size: 0.72rem;
   color: rgba(249, 224, 186, 0.8);
 }
 
@@ -252,18 +256,18 @@ button {
 }
 
 .neo-combo-value {
-  font-size: clamp(2rem, 3vw, 3.4rem);
+  font-size: clamp(1.9rem, 2.8vw, 3.1rem);
   font-weight: 800;
   line-height: 1;
 }
 
 .neo-sword-meter {
   position: relative;
-  height: 18px;
-  margin-top: 12px;
+  height: 14px;
+  margin-top: 8px;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(41, 56, 71, 0.8), rgba(9, 11, 19, 0.88));
-  border: 1px solid rgba(243, 198, 120, 0.32);
+  background: linear-gradient(180deg, rgba(41, 56, 71, 0.85), rgba(9, 11, 19, 0.92));
+  border: 1px solid rgba(243, 198, 120, 0.38);
   overflow: hidden;
 }
 
@@ -273,7 +277,8 @@ button {
   border-radius: 999px;
   background:
     linear-gradient(90deg, rgba(255, 169, 56, 0.95), rgba(255, 214, 110, 0.95) 55%, rgba(255, 245, 191, 0.95));
-  box-shadow: 0 0 20px rgba(255, 184, 77, 0.45);
+  box-shadow: 0 0 20px rgba(255, 184, 77, 0.5);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .neo-sword-tip {
@@ -281,28 +286,65 @@ button {
   right: 10px;
   top: 50%;
   width: 72px;
-  height: 5px;
+  height: 4px;
   transform: translateY(-50%);
   border-radius: 999px;
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.4), rgba(255,255,255,0));
 }
 
 .neo-spirit-text {
-  margin-top: 10px;
-  font-size: 0.6rem;
+  margin-top: 7px;
+  font-size: 0.58rem;
   color: rgba(228, 219, 195, 0.78);
 }
 
+.neo-moves-row {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .neo-moves-left {
-  margin-top: 7px;
-  font-size: 0.66rem;
-  color: rgba(122, 240, 232, 0.8);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(122, 240, 232, 0.92);
+}
+
+.neo-moves-left.low-moves {
+  color: #fb7185;
+  animation: selectedPulse 0.8s ease-in-out infinite;
+}
+
+.neo-utility-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.neo-util-btn {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 236, 195, 0.92);
+  background: rgba(255, 215, 140, 0.1);
+  border: 1px solid rgba(240, 206, 140, 0.38);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.neo-util-btn:hover {
+  background: rgba(255, 215, 140, 0.24);
+  border-color: rgba(255, 232, 175, 0.75);
+  transform: translateY(-1px);
 }
 
 .neo-kyoto-banner {
-  min-width: 112px;
-  min-height: 160px;
-  padding: 14px 10px;
+  min-width: 108px;
+  min-height: 150px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -319,17 +361,17 @@ button {
 .neo-kanji-vertical {
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  font-size: clamp(2rem, 3.2vw, 3.4rem);
+  font-size: clamp(1.9rem, 3vw, 3.1rem);
   line-height: 0.95;
   color: rgba(255, 205, 140, 0.96);
   text-shadow: 0 0 24px rgba(255, 178, 92, 0.28);
 }
 
 .neo-mini-vertical {
-  margin-top: 10px;
+  margin-top: 8px;
   text-align: center;
-  font-size: 0.78rem;
-  line-height: 1.55;
+  font-size: 0.74rem;
+  line-height: 1.5;
   color: rgba(242, 225, 198, 0.72);
 }
 
@@ -338,7 +380,7 @@ button {
   z-index: 3;
   width: 100%;
   display: grid;
-  grid-template-columns: 170px auto 180px;
+  grid-template-columns: 184px auto 184px;
   align-items: center;
   justify-content: center;
   gap: 20px;
@@ -356,7 +398,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .neo-board-title-wrap {
@@ -364,14 +406,14 @@ button {
 }
 
 .neo-board-title {
-  font-size: 1.3rem;
-  color: rgba(251, 235, 203, 0.92);
+  font-size: 1.25rem;
+  color: rgba(251, 235, 203, 0.94);
   letter-spacing: 0.42em;
 }
 
 .neo-board-subtitle {
-  font-size: 0.62rem;
-  color: rgba(233, 216, 193, 0.68);
+  font-size: 0.58rem;
+  color: rgba(233, 216, 193, 0.72);
   margin-top: 2px;
 }
 
@@ -381,24 +423,25 @@ button {
 
 .neo-board-frame {
   position: relative;
-  border-radius: 34px;
+  border-radius: 32px;
+  overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(32, 53, 70, 0.5), rgba(11, 25, 35, 0.76)),
-    radial-gradient(circle at 50% 10%, rgba(145, 255, 244, 0.2), transparent 30%),
-    linear-gradient(135deg, rgba(90, 214, 231, 0.26), rgba(255, 227, 164, 0.14));
-  border: 2px solid rgba(255, 215, 142, 0.44);
+    linear-gradient(180deg, rgba(24, 41, 56, 0.68), rgba(9, 19, 28, 0.88)),
+    radial-gradient(circle at 50% 10%, rgba(145, 255, 244, 0.22), transparent 32%),
+    linear-gradient(135deg, rgba(90, 214, 231, 0.28), rgba(255, 227, 164, 0.16));
+  border: 2px solid rgba(255, 215, 142, 0.52);
   box-shadow:
-    0 0 0 2px rgba(102, 240, 232, 0.08) inset,
-    0 0 36px rgba(91, 226, 231, 0.18),
-    0 0 90px rgba(255, 202, 121, 0.08),
-    inset 0 0 45px rgba(58, 188, 201, 0.1);
+    0 0 0 2px rgba(102, 240, 232, 0.1) inset,
+    0 0 38px rgba(91, 226, 231, 0.2),
+    0 18px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 45px rgba(58, 188, 201, 0.12);
 }
 
 .neo-board-rim {
   position: absolute;
-  inset: 8px;
-  border-radius: 28px;
-  border: 1px solid rgba(166, 255, 252, 0.2);
+  inset: 7px;
+  border-radius: 26px;
+  border: 1px solid rgba(166, 255, 252, 0.22);
   box-shadow: inset 0 0 24px rgba(76, 233, 227, 0.1);
   pointer-events: none;
 }
@@ -407,8 +450,8 @@ button {
   position: absolute;
   left: 28px;
   right: 28px;
-  height: 28px;
-  opacity: 0.55;
+  height: 24px;
+  opacity: 0.5;
   pointer-events: none;
   background:
     radial-gradient(circle at 15px 30px, transparent 14px, rgba(240, 205, 128, 0.4) 15px, rgba(240, 205, 128, 0.4) 16px, transparent 17px) 0 0/30px 16px,
@@ -416,11 +459,11 @@ button {
 }
 
 .neo-board-pattern.top {
-  top: 10px;
+  top: 8px;
 }
 
 .neo-board-pattern.bottom {
-  bottom: 10px;
+  bottom: 8px;
   transform: scaleY(-1);
 }
 
@@ -434,85 +477,214 @@ button {
   position: absolute;
   inset: -6% -9% -10%;
   pointer-events: none;
-  opacity: 0.62;
+  opacity: 0.52;
   mix-blend-mode: screen;
   animation: trailFloat 9s ease-in-out infinite;
 }
 
 .neo-trails.active {
-  opacity: 0.95;
+  opacity: 0.92;
 }
 
+/* Sacred Row Slash Effect */
+.neo-row-slash {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  z-index: 30;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 230, 140, 0.85) 20%,
+    #ffffff 50%,
+    rgba(255, 200, 90, 0.85) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 28px #fbbf24, 0 0 55px #f59e0b;
+  animation: rowSlashAnim 0.32s ease-out forwards;
+}
+
+/* Match Burst Particle Layer */
+.neo-burst-layer {
+  position: absolute;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.neo-burst-node {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.neo-spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #fffbeb;
+  box-shadow: 0 0 10px var(--burst-color, #fbbf24), 0 0 18px var(--burst-color, #fbbf24);
+}
+
+.neo-spark.s1 { animation: sparkOut1 0.34s ease-out forwards; }
+.neo-spark.s2 { animation: sparkOut2 0.34s ease-out forwards; }
+.neo-spark.s3 { animation: sparkOut3 0.34s ease-out forwards; }
+.neo-spark.s4 { animation: sparkOut4 0.34s ease-out forwards; }
+.neo-spark.s5 { animation: sparkOut5 0.34s ease-out forwards; }
+.neo-spark.s6 { animation: sparkOut6 0.34s ease-out forwards; }
+
+/* Goals Rail */
 .neo-goals-side,
 .neo-goals-rail-mobile {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .neo-goals-side {
   align-items: flex-end;
 }
 
+.neo-goals-header {
+  font-size: 0.66rem;
+  letter-spacing: 0.26em;
+  color: rgba(248, 222, 171, 0.82);
+  padding-right: 4px;
+}
+
 .neo-goals-rail-mobile {
   position: absolute;
-  top: 16%;
+  top: 12%;
 }
 
 .neo-goal-card {
-  width: 128px;
-  min-height: 74px;
-  border-radius: 22px;
+  width: 162px;
+  min-height: 70px;
+  border-radius: 20px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: 11px;
+  padding: 9px 12px;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.neo-goal-card.goal-pulse {
+  animation: goalHitPulse 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .neo-goal-card.compact {
   width: 58px;
-  min-height: 58px;
-  border-radius: 18px;
-  padding: 7px 4px;
+  min-height: 62px;
+  border-radius: 16px;
+  padding: 6px 4px;
   flex-direction: column;
   gap: 4px;
 }
 
 .neo-goal-card.done {
   box-shadow:
-    0 0 0 1px rgba(142, 255, 231, 0.2) inset,
-    0 0 20px rgba(105, 255, 229, 0.18),
-    0 12px 30px rgba(0, 0, 0, 0.28);
+    0 0 0 1px rgba(142, 255, 231, 0.35) inset,
+    0 0 24px rgba(52, 211, 153, 0.28),
+    0 12px 30px rgba(0, 0, 0, 0.32);
 }
 
 .neo-goal-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 233, 194, 0.55);
+  background: #120d18;
+}
+
+.neo-goal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.neo-goal-check {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 900;
   display: grid;
   place-items: center;
-  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
-  border: 1px solid rgba(255, 233, 194, 0.22);
-  font-size: 1.45rem;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
 }
 
 .neo-goal-card.compact .neo-goal-icon {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
-  font-size: 1rem;
+}
+
+.neo-goal-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.neo-goal-card.compact .neo-goal-details {
+  width: 100%;
+  align-items: center;
+}
+
+.neo-goal-name {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: rgba(248, 224, 178, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.neo-goal-name span {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: #fde68a;
+  margin-right: 3px;
 }
 
 .neo-goal-count {
-  color: rgba(251, 238, 209, 0.92);
-  font-size: 1.08rem;
+  color: rgba(255, 244, 219, 0.96);
+  font-size: 0.98rem;
+  font-weight: 700;
   letter-spacing: 0.04em;
 }
 
 .neo-goal-card.compact .neo-goal-count {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
 }
 
+.neo-goal-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.neo-goal-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Combo Callout */
 .neo-callout {
   border-radius: 24px;
   padding: 20px 18px;
@@ -521,21 +693,21 @@ button {
 
 .neo-callout.mobile {
   position: absolute;
-  top: 29%;
+  top: 26%;
   padding: 12px 8px;
   border-radius: 18px;
 }
 
 .neo-callout-title {
-  font-size: clamp(1.1rem, 2vw, 2.2rem);
+  font-size: clamp(1rem, 1.7vw, 1.85rem);
   color: rgba(255, 224, 162, 0.96);
   letter-spacing: 0.08em;
   font-weight: 700;
 }
 
 .neo-callout-combo {
-  margin-top: 2px;
-  font-size: clamp(2.2rem, 4vw, 4.4rem);
+  margin-top: 4px;
+  font-size: clamp(2.1rem, 3.6vw, 4rem);
   font-weight: 800;
   line-height: 0.95;
 }
@@ -546,8 +718,8 @@ button {
 }
 
 .neo-callout-points {
-  margin-top: 14px;
-  font-size: 1rem;
+  margin-top: 12px;
+  font-size: 0.98rem;
   color: rgba(255, 240, 208, 0.9);
   line-height: 1.55;
 }
@@ -559,46 +731,47 @@ button {
 
 .neo-callout-foot {
   margin-top: 10px;
-  font-size: 1rem;
+  font-size: 0.92rem;
   color: rgba(255, 229, 181, 0.82);
   letter-spacing: 0.12em;
 }
 
 .neo-callout.mobile .neo-callout-title {
-  font-size: 0.95rem;
+  font-size: 0.82rem;
 }
 
 .neo-callout.mobile .neo-callout-combo {
-  font-size: 2rem;
+  font-size: 1.85rem;
 }
 
 .neo-callout.mobile .neo-callout-foot {
-  font-size: 0.62rem;
+  font-size: 0.58rem;
 }
 
+/* Power Orbs */
 .neo-powers-row {
   position: relative;
   z-index: 3;
   width: 100%;
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 18px;
   align-items: flex-end;
-  padding-top: 8px;
+  padding-top: 4px;
 }
 
 .neo-power-orb {
-  width: 112px;
-  height: 112px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   background:
-    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.16), transparent 28%),
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), transparent 28%),
     linear-gradient(180deg, rgba(27, 42, 56, 0.92), rgba(14, 17, 29, 0.96));
-  border: 2px solid rgba(240, 206, 140, 0.46);
+  border: 2px solid rgba(240, 206, 140, 0.48);
   box-shadow:
     0 0 0 2px rgba(78, 241, 235, 0.12) inset,
     0 0 24px rgba(255, 191, 101, 0.16),
@@ -608,12 +781,16 @@ button {
   transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
 }
 
-.neo-power-orb:hover {
-  transform: translateY(-4px) scale(1.03);
+.neo-power-orb:hover:not(.disabled) {
+  transform: translateY(-4px) scale(1.04);
   box-shadow:
-    0 0 0 2px rgba(78, 241, 235, 0.18) inset,
-    0 0 30px rgba(255, 191, 101, 0.22),
-    inset 0 0 34px rgba(99, 233, 233, 0.14);
+    0 0 0 2px rgba(78, 241, 235, 0.22) inset,
+    0 0 32px rgba(255, 191, 101, 0.28),
+    inset 0 0 34px rgba(99, 233, 233, 0.16);
+}
+
+.neo-power-orb:active:not(.disabled) {
+  transform: translateY(-1px) scale(0.97);
 }
 
 .neo-power-orb.disabled {
@@ -622,24 +799,25 @@ button {
 }
 
 .neo-power-kanji {
-  font-size: 2.35rem;
-  color: rgba(255, 224, 155, 0.95);
+  font-size: 2.15rem;
+  color: rgba(255, 224, 155, 0.96);
   font-family: 'Noto Sans JP', sans-serif;
-  text-shadow: 0 0 18px rgba(255, 189, 90, 0.25);
+  text-shadow: 0 0 18px rgba(255, 189, 90, 0.28);
 }
 
 .neo-power-count {
   margin-top: 1px;
-  font-size: 1.1rem;
+  font-size: 1.02rem;
   color: rgba(255, 244, 220, 0.92);
 }
 
 .neo-power-label {
-  margin-top: 6px;
-  font-size: 0.76rem;
+  margin-top: 4px;
+  font-size: 0.72rem;
   color: rgba(243, 227, 199, 0.85);
 }
 
+/* Footer */
 .neo-footer {
   position: relative;
   z-index: 3;
@@ -649,26 +827,26 @@ button {
 }
 
 .neo-footer-line {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: rgba(250, 235, 204, 0.6);
 }
 
 .neo-footer-bottom {
-  margin-top: 10px;
+  margin-top: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 30px;
+  gap: 26px;
 }
 
 .neo-footer-jp {
   font-family: 'Noto Sans JP', sans-serif;
-  font-size: 1.6rem;
+  font-size: 1.45rem;
   color: rgba(255, 244, 224, 0.9);
 }
 
 .neo-footer-en {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: rgba(240, 223, 191, 0.74);
 }
 
@@ -682,29 +860,30 @@ button {
   align-items: center;
   gap: 16px;
   color: rgba(255, 238, 210, 0.78);
+  pointer-events: none;
 }
 
 .neo-side-copy-left {
-  left: 26px;
+  left: 24px;
 }
 
 .neo-side-copy-right {
-  right: 26px;
+  right: 24px;
 }
 
 .neo-side-jp {
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  font-size: 2.2rem;
+  font-size: 2.1rem;
   line-height: 1.1;
 }
 
 .neo-side-jp.slim {
-  font-size: 1.7rem;
+  font-size: 1.65rem;
 }
 
 .neo-side-en {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   letter-spacing: 0.22em;
   line-height: 1.8;
   text-align: center;
@@ -714,10 +893,11 @@ button {
   position: absolute;
   top: 18%;
   z-index: 2;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  color: rgba(255, 241, 217, 0.55);
+  color: rgba(255, 241, 217, 0.52);
+  pointer-events: none;
 }
 
 .neo-mobile-side-copy.left {
@@ -728,72 +908,219 @@ button {
   right: 6px;
 }
 
+/* Score Popups */
 .neo-score-popup {
   position: fixed;
+  z-index: 60;
+  pointer-events: none;
   transform: translate(-50%, -50%);
-  font-size: 2rem;
+  font-size: 1.85rem;
   font-weight: 800;
-  color: rgba(255, 236, 177, 0.98);
-  text-shadow: 0 0 18px rgba(255, 192, 87, 0.55), 0 2px 12px rgba(0,0,0,0.45);
+  text-align: center;
+  text-shadow: 0 0 18px rgba(255, 192, 87, 0.75), 0 3px 12px rgba(0,0,0,0.75);
+}
+
+.neo-score-popup-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: #fffbeb;
+  margin-top: -2px;
+}
+
+/* Match Field Tile & Custom Hanafuda Icon Styling */
+.neo-gem-empty {
+  border-radius: 14px;
+  background: rgba(10, 16, 26, 0.35);
+  border: 1px dashed rgba(255, 224, 166, 0.12);
 }
 
 .neo-gem-cell {
   position: relative;
-  border: 1px solid rgba(255, 238, 198, 0.22);
+  border: 1.5px solid rgba(255, 238, 198, 0.32);
   border-radius: 14px;
   overflow: hidden;
-  cursor: pointer;
+  cursor: grab;
   appearance: none;
   display: block;
   padding: 0;
+  touch-action: none;
+  will-change: transform;
+}
+
+.neo-gem-cell:active {
+  cursor: grabbing;
 }
 
 .neo-gem-frame,
-.neo-gem-core,
-.neo-gem-art,
+.neo-gem-art-wrap,
 .neo-gem-shine,
 .neo-gem-flash {
   position: absolute;
-  inset: 0;
 }
 
 .neo-gem-frame {
-  inset: 2px;
-  border-radius: 11px;
-  opacity: 0.7;
+  inset: 1.5px;
+  border-radius: 12px;
+  opacity: 0.88;
 }
 
-.neo-gem-core {
-  inset: 5px;
+.neo-gem-art-wrap {
+  inset: 3.5px;
   border-radius: 10px;
-  background: radial-gradient(circle at 50% 25%, rgba(255,255,255,0.12), transparent 44%);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
-}
-
-.neo-gem-art {
-  inset: 7px;
+  overflow: hidden;
+  background: #0d0814;
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 4px 7px rgba(0,0,0,0.35));
+}
+
+.neo-gem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center;
+  animation: iconIdleBreath 4.2s ease-in-out var(--idle-delay, 0s) infinite;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.neo-gem-cell:hover .neo-gem-img {
+  transform: scale(1.09);
+  filter: brightness(1.12) saturate(1.1);
+}
+
+.neo-gem-vignette {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.neo-gem-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: rgba(255, 236, 179, 0.72);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.neo-gem-corner.tl {
+  top: 5px;
+  left: 5px;
+  border-top: 1.5px solid rgba(255, 236, 179, 0.75);
+  border-left: 1.5px solid rgba(255, 236, 179, 0.75);
+  border-top-left-radius: 3px;
+}
+
+.neo-gem-corner.br {
+  bottom: 5px;
+  right: 5px;
+  border-bottom: 1.5px solid rgba(255, 236, 179, 0.75);
+  border-right: 1.5px solid rgba(255, 236, 179, 0.75);
+  border-bottom-right-radius: 3px;
+}
+
+.neo-gem-kanji-badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  z-index: 5;
+  padding: 0px 3.5px;
+  border-radius: 5px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: rgba(255, 245, 214, 0.94);
+  background: rgba(10, 12, 22, 0.76);
+  border: 1px solid rgba(255, 225, 160, 0.4);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
 }
 
 .neo-gem-shine {
   inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.24), transparent 38%, transparent 62%, rgba(255,255,255,0.08));
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.06) 28%,
+    transparent 45%,
+    transparent 72%,
+    rgba(255, 235, 180, 0.14) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.neo-gem-select-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 11px;
+  border: 2px solid #fffbeb;
+  box-shadow: inset 0 0 12px var(--gem-glow, rgba(255, 215, 120, 0.8));
+  pointer-events: none;
+  z-index: 6;
+  animation: selectRingGlow 1s ease-in-out infinite;
+}
+
+.neo-gem-hint-arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 15;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(12, 16, 28, 0.88);
+  border: 1.5px solid #fde047;
+  color: #fde047;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px rgba(253, 224, 71, 0.85);
+  pointer-events: none;
 }
 
 .neo-gem-flash {
-  background: radial-gradient(circle, rgba(255,255,255,0.74), rgba(255,255,255,0.1) 62%, transparent 80%);
+  inset: 0;
+  z-index: 8;
+  background: radial-gradient(circle, rgba(255,255,255,0.92), rgba(255,235,170,0.45) 55%, transparent 82%);
+  pointer-events: none;
 }
 
+.neo-gem-shockwave {
+  position: absolute;
+  inset: 4px;
+  z-index: 9;
+  border-radius: 50%;
+  border: 2.5px solid #fde68a;
+  pointer-events: none;
+  animation: shockwaveExpand 0.34s ease-out forwards;
+}
+
+/* Tile Movement & State Animations */
 .gem-cell {
-  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .gem-cell:hover {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.08);
+  z-index: 8;
+}
+
+.gem-swapping {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.gem-falling {
+  animation: gemFallDrop var(--fall-duration, 0.34s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .gem-selected {
@@ -801,32 +1128,27 @@ button {
 }
 
 .gem-hint {
-  animation: hintPulse 0.95s ease-in-out infinite;
+  animation: hintPulse 0.9s ease-in-out infinite;
+}
+
+.gem-invalid-shake {
+  animation: invalidShake 0.28s ease-in-out;
 }
 
 .gem-matched {
-  animation: matchBurst 0.45s ease-out forwards;
+  animation: matchBurst 0.32s ease-out forwards;
 }
 
 .gem-new {
-  animation: gemSpawn 0.34s ease-out forwards;
-}
-
-.gem-inner-glow::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  border-radius: 12px;
-  background: radial-gradient(circle at 28% 18%, rgba(255,255,255,0.18), transparent 40%);
-  pointer-events: none;
+  animation: gemSpawn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .score-popup {
-  animation: scoreLift 1s ease-out forwards;
+  animation: scoreLift 1.02s ease-out forwards;
 }
 
 .combo-text {
-  animation: comboFlash 0.55s ease-out forwards;
+  animation: comboFlash 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .petal {
@@ -835,35 +1157,320 @@ button {
   z-index: 8;
 }
 
+/* Stage Cleared & Out of Moves Modals */
+.neo-modal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  border-radius: 30px;
+  background: rgba(8, 11, 20, 0.84);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: comboFlash 0.3s ease-out forwards;
+}
+
+.neo-modal-card {
+  width: min(360px, 100%);
+  padding: 24px 20px;
+  border-radius: 24px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(22, 34, 50, 0.96), rgba(10, 14, 24, 0.98));
+  border: 1.5px solid rgba(255, 215, 140, 0.65);
+  box-shadow: 0 0 40px rgba(255, 195, 100, 0.28), 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.neo-modal-kanji {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1.65rem;
+  color: #fde68a;
+  text-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
+}
+
+.neo-modal-title {
+  margin-top: 6px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  background: linear-gradient(180deg, #fff8db, #ffd57f 55%, #f3b954);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.neo-modal-sub {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: rgba(244, 229, 201, 0.86);
+}
+
+.neo-modal-icons {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.neo-modal-icon-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 225, 150, 0.7);
+  box-shadow: 0 0 14px rgba(255, 195, 95, 0.35);
+}
+
+.neo-modal-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.neo-modal-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #161008;
+  background: linear-gradient(90deg, #fde68a, #f59e0b 55%, #fde68a);
+  border: 1px solid #fffbeb;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.neo-modal-actions .neo-modal-btn {
+  margin-top: 0;
+}
+
+.neo-modal-btn.secondary {
+  color: #ecfdf5;
+  background: linear-gradient(90deg, #059669, #10b981);
+  border-color: #6ee7b7;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.neo-modal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
+}
+
+/* Sacred Icons Guide Modal */
+.neo-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(5, 8, 15, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.neo-guide-modal {
+  width: min(680px, 100%);
+  padding: 22px 24px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(18, 29, 44, 0.96), rgba(9, 13, 22, 0.98));
+  border: 1.5px solid rgba(240, 206, 140, 0.55);
+  box-shadow: 0 0 42px rgba(48, 226, 231, 0.18), 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.neo-guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.neo-guide-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.16em;
+  color: #fef3c7;
+  margin-top: 3px;
+}
+
+.neo-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.neo-guide-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 225, 160, 0.25);
+}
+
+.neo-guide-img-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 240, 200, 0.5);
+}
+
+.neo-guide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.neo-guide-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.neo-guide-jp {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.neo-guide-name {
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 242, 216, 0.88);
+}
+
+/* Keyframes */
+@keyframes gemFallDrop {
+  0% {
+    transform: translate3d(0, var(--fall-offset, -70px), 0) scale(0.94);
+    opacity: 0.75;
+  }
+  74% {
+    transform: translate3d(0, 4px, 0) scale(1.03, 0.96);
+    opacity: 1;
+  }
+  88% {
+    transform: translate3d(0, -2px, 0) scale(0.99, 1.01);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes invalidShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-7px, 0, 0) rotate(-3deg); }
+  40% { transform: translate3d(7px, 0, 0) rotate(3deg); }
+  60% { transform: translate3d(-5px, 0, 0) rotate(-2deg); }
+  80% { transform: translate3d(5px, 0, 0) rotate(2deg); }
+}
+
+@keyframes iconIdleBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+@keyframes selectRingGlow {
+  0%, 100% { opacity: 0.75; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+@keyframes shockwaveExpand {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes rowSlashAnim {
+  0% { transform: scaleX(0.1) scaleY(1.6); opacity: 0; }
+  35% { transform: scaleX(1.05) scaleY(1.2); opacity: 1; }
+  100% { transform: scaleX(1.1) scaleY(0.1); opacity: 0; }
+}
+
+@keyframes goalHitPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.08); box-shadow: 0 0 28px rgba(253, 224, 71, 0.55); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sparkOut1 {
+  0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
+  100% { transform: translate(-28px, -24px) scale(0.2); opacity: 0; }
+}
+@keyframes sparkOut2 {
+  0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
+  100% { transform: translate(28px, -24px) scale(0.2); opacity: 0; }
+}
+@keyframes sparkOut3 {
+  0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
+  100% { transform: translate(-34px, 4px) scale(0.2); opacity: 0; }
+}
+@keyframes sparkOut4 {
+  0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
+  100% { transform: translate(34px, 4px) scale(0.2); opacity: 0; }
+}
+@keyframes sparkOut5 {
+  0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
+  100% { transform: translate(-18px, 28px) scale(0.2); opacity: 0; }
+}
+@keyframes sparkOut6 {
+  0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
+  100% { transform: translate(18px, 28px) scale(0.2); opacity: 0; }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.12;
+    transform: translateY(0px) scale(0.6);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(-10px) scale(1.35);
+  }
+}
+
+@keyframes bgSlowBreath {
+  0%, 100% { transform: scale(1.04) translate3d(0, 0, 0); }
+  50% { transform: scale(1.07) translate3d(-6px, -4px, 0); }
+}
+
 @keyframes scoreLift {
-  0% { opacity: 0; transform: translate(-50%, -20px) scale(0.7); }
-  20% { opacity: 1; transform: translate(-50%, -32px) scale(1.06); }
-  100% { opacity: 0; transform: translate(-50%, -88px) scale(0.9); }
+  0% { opacity: 0; transform: translate(-50%, -10px) scale(0.7); }
+  20% { opacity: 1; transform: translate(-50%, -28px) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -84px) scale(0.92); }
 }
 
 @keyframes comboFlash {
-  0% { opacity: 0; transform: scale(0.8); }
+  0% { opacity: 0; transform: scale(0.82); }
   100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes selectedPulse {
-  0%, 100% { transform: scale(1.01); }
-  50% { transform: scale(1.07); }
+  0%, 100% { transform: scale(1.02); }
+  50% { transform: scale(1.08); }
 }
 
 @keyframes hintPulse {
-  0%, 100% { box-shadow: 0 0 14px rgba(255,255,255,0.16); }
-  50% { box-shadow: 0 0 28px rgba(255,255,255,0.38), 0 0 40px rgba(255, 208, 126, 0.32); }
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.07); filter: brightness(1.25); }
 }
 
 @keyframes matchBurst {
   0% { transform: scale(1); filter: brightness(1); }
-  60% { transform: scale(1.16); filter: brightness(1.3); }
-  100% { transform: scale(0.5); opacity: 0; filter: brightness(1.7); }
+  55% { transform: scale(1.18); filter: brightness(1.45); }
+  100% { transform: scale(0.35); opacity: 0; filter: brightness(1.9); }
 }
 
 @keyframes gemSpawn {
-  0% { transform: scale(0.75); opacity: 0; }
+  0% { transform: scale(0.65); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
 
@@ -880,19 +1487,22 @@ button {
 @keyframes petal-fall-1 {
   0% { transform: translate(0, -12vh) rotate(0deg); opacity: 0; }
   12% { opacity: 0.9; }
-  100% { transform: translate(90px, 110vh) rotate(720deg); opacity: 0; }
+  50% { transform: translate(45px, 50vh) rotate(340deg); }
+  100% { transform: translate(95px, 110vh) rotate(720deg); opacity: 0; }
 }
 
 @keyframes petal-fall-2 {
   0% { transform: translate(0, -12vh) rotate(0deg); opacity: 0; }
-  12% { opacity: 0.75; }
-  100% { transform: translate(-85px, 110vh) rotate(-520deg); opacity: 0; }
+  12% { opacity: 0.78; }
+  50% { transform: translate(-42px, 50vh) rotate(-260deg); }
+  100% { transform: translate(-88px, 110vh) rotate(-520deg); opacity: 0; }
 }
 
 @keyframes petal-fall-3 {
   0% { transform: translate(0, -12vh) rotate(0deg); opacity: 0; }
-  12% { opacity: 0.8; }
-  100% { transform: translate(52px, 110vh) rotate(420deg); opacity: 0; }
+  12% { opacity: 0.85; }
+  50% { transform: translate(28px, 50vh) rotate(210deg); }
+  100% { transform: translate(56px, 110vh) rotate(420deg); opacity: 0; }
 }
 
 ::-webkit-scrollbar {
@@ -901,7 +1511,7 @@ button {
 
 @media (max-width: 899px) {
   .neo-game-shell {
-    padding: 10px 8px 10px;
+    padding: 8px 8px 8px;
   }
 
   .neo-topbar {
@@ -911,17 +1521,17 @@ button {
   }
 
   .neo-level-banner {
-    min-width: 70px;
+    min-width: 68px;
     padding: 10px 8px 12px;
   }
 
   .neo-level-value {
-    font-size: 2.2rem;
+    font-size: 2rem;
   }
 
   .neo-kanji-label {
-    font-size: 1rem;
-    margin-top: 6px;
+    font-size: 0.95rem;
+    margin-top: 4px;
   }
 
   .neo-sub-label,
@@ -933,80 +1543,80 @@ button {
   .neo-footer-line,
   .neo-footer-en,
   .neo-power-label {
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
   }
 
   .neo-score-combo-wrap {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 6px;
     max-width: none;
   }
 
   .neo-score-plaque,
   .neo-combo-plaque {
-    border-radius: 20px;
-    padding: 10px 12px 9px;
+    border-radius: 18px;
+    padding: 8px 12px 8px;
   }
 
   .neo-score-value {
-    font-size: 1.9rem;
+    font-size: 1.75rem;
   }
 
   .neo-kyoto-banner {
-    min-width: 68px;
-    min-height: 118px;
+    min-width: 64px;
+    min-height: 112px;
     border-radius: 16px;
-    padding: 10px 6px;
+    padding: 8px 6px;
   }
 
   .neo-kanji-vertical {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
   }
 
   .neo-mini-vertical {
-    font-size: 0.58rem;
-    line-height: 1.45;
+    font-size: 0.56rem;
+    line-height: 1.4;
   }
 
   .neo-board-title {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     letter-spacing: 0.28em;
   }
 
   .neo-powers-row {
-    gap: 10px;
+    gap: 9px;
     width: 100%;
   }
 
   .neo-power-orb {
-    width: 64px;
-    height: 64px;
+    width: 62px;
+    height: 62px;
   }
 
   .neo-power-kanji {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
   }
 
   .neo-power-count {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
   }
 
   .neo-power-label {
-    font-size: 0.48rem;
-    margin-top: 3px;
+    font-size: 0.46rem;
+    margin-top: 2px;
   }
 
   .neo-footer-line {
-    font-size: 0.48rem;
+    font-size: 0.46rem;
   }
 
   .neo-footer-bottom {
     gap: 12px;
-    margin-top: 6px;
+    margin-top: 4px;
   }
 
   .neo-footer-jp {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 
   .neo-footer-en {

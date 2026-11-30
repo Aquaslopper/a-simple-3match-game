@@ -1,4 +1,4 @@
-import { Gem, GemType, Position, MatchResult, BOARD_SIZE, GEM_TYPES } from './types';
+import { Gem, GemType, Position, MatchResult, Goal, BOARD_SIZE, GEM_TYPES } from './types';
 
 let gemIdCounter = 0;
 
@@ -19,27 +19,63 @@ export function randomGemType(): GemType {
   return GEM_TYPES[Math.floor(Math.random() * GEM_TYPES.length)];
 }
 
-export function createBoard(): (Gem | null)[][] {
-  const board: (Gem | null)[][] = [];
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    board[r] = [];
-    for (let c = 0; c < BOARD_SIZE; c++) {
-      let type = randomGemType();
-      // Avoid initial matches
-      while (
-        (c >= 2 && board[r][c - 1]?.type === type && board[r][c - 2]?.type === type) ||
-        (r >= 2 && board[r - 1]?.[c]?.type === type && board[r - 2]?.[c]?.type === type)
-      ) {
-        type = randomGemType();
+export function createBoard(withEntranceAnim = false): (Gem | null)[][] {
+  let attempts = 0;
+  while (attempts < 30) {
+    attempts++;
+    const board: (Gem | null)[][] = [];
+    for (let r = 0; r < BOARD_SIZE; r++) {
+      board[r] = [];
+      for (let c = 0; c < BOARD_SIZE; c++) {
+        let type = randomGemType();
+        while (
+          (c >= 2 && board[r][c - 1]?.type === type && board[r][c - 2]?.type === type) ||
+          (r >= 2 && board[r - 1]?.[c]?.type === type && board[r - 2]?.[c]?.type === type)
+        ) {
+          type = randomGemType();
+        }
+        const gem = createGem(type, r, c, withEntranceAnim);
+        if (withEntranceAnim) {
+          gem.isFalling = true;
+          gem.fallDistance = r + 2;
+        }
+        board[r][c] = gem;
       }
-      board[r][c] = createGem(type, r, c);
+    }
+    if (hasValidMoves(board)) {
+      return board;
     }
   }
-  return board;
+
+  // Fallback guaranteed board
+  const fallback: (Gem | null)[][] = [];
+  for (let r = 0; r < BOARD_SIZE; r++) {
+    fallback[r] = [];
+    for (let c = 0; c < BOARD_SIZE; c++) {
+      fallback[r][c] = createGem(GEM_TYPES[(r * 2 + c) % GEM_TYPES.length], r, c, withEntranceAnim);
+    }
+  }
+  return fallback;
 }
 
 export function cloneBoard(board: (Gem | null)[][]): (Gem | null)[][] {
-  return board.map(row => row.map(gem => gem ? { ...gem } : null));
+  return board.map((row) => row.map((gem) => (gem ? { ...gem } : null)));
+}
+
+export function clearMotionFlags(board: (Gem | null)[][]): (Gem | null)[][] {
+  return board.map((row) =>
+    row.map((gem) =>
+      gem
+        ? {
+            ...gem,
+            isFalling: false,
+            isNew: false,
+            fallDistance: 0,
+            isMatched: false,
+          }
+        : null,
+    ),
+  );
 }
 
 export function isAdjacent(a: Position, b: Position): boolean {
@@ -49,9 +85,9 @@ export function isAdjacent(a: Position, b: Position): boolean {
 }
 
 export function swapGems(board: (Gem | null)[][], a: Position, b: Position): (Gem | null)[][] {
-  const newBoard = cloneBoard(board);
-  const gemA = newBoard[a.row][a.col];
-  const gemB = newBoard[b.row][b.col];
+  const newBoard = clearMotionFlags(board);
+  const gemA = newBoard[a.row]?.[a.col] ?? null;
+  const gemB = newBoard[b.row]?.[b.col] ?? null;
   if (gemA && gemB) {
     gemA.row = b.row;
     gemA.col = b.col;
@@ -65,7 +101,6 @@ export function swapGems(board: (Gem | null)[][], a: Position, b: Position): (Ge
 
 export function findMatches(board: (Gem | null)[][]): MatchResult[] {
   const matches: MatchResult[] = [];
-  const matched = new Set<string>();
 
   // Horizontal matches
   for (let r = 0; r < BOARD_SIZE; r++) {
@@ -79,10 +114,6 @@ export function findMatches(board: (Gem | null)[][]): MatchResult[] {
       if (len >= 3) {
         const positions: Position[] = [];
         for (let i = c; i < end; i++) {
-          const key = `${r},${i}`;
-          if (!matched.has(key)) {
-            matched.add(key);
-          }
           positions.push({ row: r, col: i });
         }
         matches.push({ positions, type });
@@ -103,10 +134,6 @@ export function findMatches(board: (Gem | null)[][]): MatchResult[] {
       if (len >= 3) {
         const positions: Position[] = [];
         for (let i = r; i < end; i++) {
-          const key = `${i},${c}`;
-          if (!matched.has(key)) {
-            matched.add(key);
-          }
           positions.push({ row: i, col: c });
         }
         matches.push({ positions, type });
@@ -116,6 +143,23 @@ export function findMatches(board: (Gem | null)[][]): MatchResult[] {
   }
 
   return matches;
+}
+
+export function countUniqueMatchedByType(matches: MatchResult[]): Map<GemType, number> {
+  const seen = new Set<string>();
+  const counts = new Map<GemType, number>();
+
+  for (const match of matches) {
+    for (const pos of match.positions) {
+      const key = `${pos.row},${pos.col}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        counts.set(match.type, (counts.get(match.type) || 0) + 1);
+      }
+    }
+  }
+
+  return counts;
 }
 
 export function removeMatches(board: (Gem | null)[][], matches: MatchResult[]): (Gem | null)[][] {
@@ -129,12 +173,13 @@ export function removeMatches(board: (Gem | null)[][], matches: MatchResult[]): 
 }
 
 export function applyGravity(board: (Gem | null)[][]): { board: (Gem | null)[][]; newGems: Gem[] } {
-  const newBoard = cloneBoard(board);
+  // Reset all previous motion flags so non-falling gems don't re-animate
+  const newBoard = clearMotionFlags(board);
   const newGems: Gem[] = [];
 
   for (let c = 0; c < BOARD_SIZE; c++) {
     let emptyRow = BOARD_SIZE - 1;
-    
+
     // Move existing gems down
     for (let r = BOARD_SIZE - 1; r >= 0; r--) {
       if (newBoard[r][c] !== null) {
@@ -151,9 +196,10 @@ export function applyGravity(board: (Gem | null)[][]): { board: (Gem | null)[][]
     }
 
     // Fill empty spaces at the top
+    const spawnDropDistance = emptyRow + 1;
     for (let r = emptyRow; r >= 0; r--) {
       const gem = createGem(randomGemType(), r, c, true);
-      gem.fallDistance = emptyRow + 1;
+      gem.fallDistance = spawnDropDistance;
       gem.isFalling = true;
       newBoard[r][c] = gem;
       newGems.push(gem);
@@ -166,12 +212,10 @@ export function applyGravity(board: (Gem | null)[][]): { board: (Gem | null)[][]
 export function hasValidMoves(board: (Gem | null)[][]): boolean {
   for (let r = 0; r < BOARD_SIZE; r++) {
     for (let c = 0; c < BOARD_SIZE; c++) {
-      // Try swap right
       if (c < BOARD_SIZE - 1) {
         const swapped = swapGems(board, { row: r, col: c }, { row: r, col: c + 1 });
         if (findMatches(swapped).length > 0) return true;
       }
-      // Try swap down
       if (r < BOARD_SIZE - 1) {
         const swapped = swapGems(board, { row: r, col: c }, { row: r + 1, col: c });
         if (findMatches(swapped).length > 0) return true;
@@ -184,7 +228,9 @@ export function hasValidMoves(board: (Gem | null)[][]): boolean {
 export function calculateScore(matches: MatchResult[], combo: number): number {
   let total = 0;
   for (const match of matches) {
-    const baseScore = match.positions.length * 100;
+    const len = match.positions.length;
+    const lengthBonus = len >= 5 ? 2.2 : len === 4 ? 1.5 : 1;
+    const baseScore = Math.round(len * 120 * lengthBonus);
     const comboMultiplier = Math.max(1, combo);
     total += baseScore * comboMultiplier;
   }
@@ -192,12 +238,12 @@ export function calculateScore(matches: MatchResult[], combo: number): number {
 }
 
 export function getComboText(combo: number): string {
-  if (combo >= 8) return 'AMAZING!';
+  if (combo >= 8) return 'DIVINE HARMONY!';
   if (combo >= 6) return 'INCREDIBLE!';
-  if (combo >= 4) return 'GREAT!';
-  if (combo >= 3) return 'NICE!';
-  if (combo >= 2) return 'GOOD!';
-  return '';
+  if (combo >= 4) return 'SACRED CHAIN!';
+  if (combo >= 3) return 'RADIANT!';
+  if (combo >= 2) return 'BLESSED!';
+  return 'SPIRITS ALIGN';
 }
 
 export function shuffleBoard(board: (Gem | null)[][]): (Gem | null)[][] {
@@ -207,38 +253,74 @@ export function shuffleBoard(board: (Gem | null)[][]): (Gem | null)[][] {
       if (board[r][c]) gems.push(board[r][c]!.type);
     }
   }
-  // Fisher-Yates shuffle
-  for (let i = gems.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [gems[i], gems[j]] = [gems[j], gems[i]];
-  }
-  const newBoard: (Gem | null)[][] = [];
-  let idx = 0;
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    newBoard[r] = [];
-    for (let c = 0; c < BOARD_SIZE; c++) {
-      if (board[r][c]) {
-        newBoard[r][c] = createGem(gems[idx++], r, c);
-      } else {
-        newBoard[r][c] = null;
+
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const pool = [...gems];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+
+    const candidate: (Gem | null)[][] = [];
+    let idx = 0;
+    for (let r = 0; r < BOARD_SIZE; r++) {
+      candidate[r] = [];
+      for (let c = 0; c < BOARD_SIZE; c++) {
+        if (board[r][c]) {
+          const g = createGem(pool[idx++], r, c, true);
+          g.isFalling = true;
+          g.fallDistance = 1;
+          candidate[r][c] = g;
+        } else {
+          candidate[r][c] = null;
+        }
       }
     }
+
+    if (findMatches(candidate).length === 0 && hasValidMoves(candidate)) {
+      return candidate;
+    }
   }
-  return newBoard;
+
+  return createBoard(true);
 }
 
-export function findHint(board: (Gem | null)[][]): Position[] | null {
+export function findHint(board: (Gem | null)[][], goals?: Goal[]): Position[] | null {
+  const neededTypes = new Set<GemType>(
+    (goals || []).filter((g) => g.current < g.target).map((g) => g.type),
+  );
+
+  let bestMove: Position[] | null = null;
+  let bestScore = -1;
+
+  const evaluateMove = (a: Position, b: Position) => {
+    const swapped = swapGems(board, a, b);
+    const matches = findMatches(swapped);
+    if (!matches.length) return;
+
+    let score = 0;
+    for (const m of matches) {
+      score += m.positions.length * 10;
+      if (neededTypes.has(m.type)) {
+        score += 35;
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestMove = [a, b];
+    }
+  };
+
   for (let r = 0; r < BOARD_SIZE; r++) {
     for (let c = 0; c < BOARD_SIZE; c++) {
       if (c < BOARD_SIZE - 1) {
-        const swapped = swapGems(board, { row: r, col: c }, { row: r, col: c + 1 });
-        if (findMatches(swapped).length > 0) return [{ row: r, col: c }, { row: r, col: c + 1 }];
+        evaluateMove({ row: r, col: c }, { row: r, col: c + 1 });
       }
       if (r < BOARD_SIZE - 1) {
-        const swapped = swapGems(board, { row: r, col: c }, { row: r + 1, col: c });
-        if (findMatches(swapped).length > 0) return [{ row: r, col: c }, { row: r + 1, col: c }];
+        evaluateMove({ row: r, col: c }, { row: r + 1, col: c });
       }
     }
   }
-  return null;
+
+  return bestMove;
 }

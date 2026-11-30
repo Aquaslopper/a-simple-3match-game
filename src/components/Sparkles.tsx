@@ -14,21 +14,21 @@ export default function Sparkles() {
 
   useEffect(() => {
     const items: Sparkle[] = [];
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 34; i++) {
       items.push({
         id: i,
         x: Math.random() * 100,
         y: Math.random() * 100,
-        size: 2 + Math.random() * 4,
-        delay: Math.random() * 8,
-        duration: 2 + Math.random() * 4,
+        size: 3 + Math.random() * 5,
+        delay: Math.random() * 6,
+        duration: 2.4 + Math.random() * 3.6,
       });
     }
     setSparkles(items);
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-40 overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-20 overflow-hidden">
       {sparkles.map((s) => (
         <div
           key={s.id}
@@ -38,8 +38,9 @@ export default function Sparkles() {
             top: `${s.y}%`,
             width: s.size,
             height: s.size,
-            background: 'radial-gradient(circle, rgba(252,211,77,0.9) 0%, rgba(252,211,77,0) 70%)',
-            animation: `sparkle ${s.duration}s ease-in-out ${s.delay}s infinite`,
+            background: 'radial-gradient(circle, rgba(255,244,196,0.95) 0%, rgba(252,211,77,0.6) 45%, rgba(252,211,77,0) 75%)',
+            boxShadow: '0 0 8px rgba(253, 224, 71, 0.55)',
+            animation: `sparkle ${s.duration}s ease-in-out -${s.delay}s infinite`,
           }}
         />
       ))}
