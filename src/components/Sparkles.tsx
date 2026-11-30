@@ -14,7 +14,7 @@ export default function Sparkles() {
 
   useEffect(() => {
     const items: Sparkle[] = [];
-    for (let i = 0; i < 34; i++) {
+    for (let i = 0; i < 16; i++) {
       items.push({
         id: i,
         x: Math.random() * 100,
@@ -32,7 +32,7 @@ export default function Sparkles() {
       {sparkles.map((s) => (
         <div
           key={s.id}
-          className="absolute rounded-full"
+          className="sparkle absolute rounded-full"
           style={{
             left: `${s.x}%`,
             top: `${s.y}%`,

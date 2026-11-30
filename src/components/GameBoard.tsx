@@ -71,13 +71,13 @@ function buildGoalsForLevel(lvl: number): Goal[] {
 
 export default function GameBoard() {
   const [board, setBoard] = useState<(Gem | null)[][]>(() => createBoard(true));
-  const [score, setScore] = useState(124800);
+  const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(() => {
     try {
       const saved = localStorage.getItem('hanafuda-best');
-      return saved ? Number(saved) : 289600;
+      return saved ? Number(saved) : 0;
     } catch {
-      return 289600;
+      return 0;
     }
   });
   const [combo, setCombo] = useState(1);
@@ -158,8 +158,8 @@ export default function GameBoard() {
   }, [score, bestScore]);
 
   const isMobile = viewport.width < 900;
-  const boardGap = isMobile ? 4 : 6;
-  const boardPad = isMobile ? 10 : 16;
+  const boardGap = isMobile ? 2 : 3;
+  const boardPad = isMobile ? 8 : 12;
   const sideAllowance = isMobile ? 128 : 0;
 
   const cellSize = useMemo(() => {
@@ -167,7 +167,7 @@ export default function GameBoard() {
     const maxBoardHeight = isMobile ? viewport.height * 0.48 : viewport.height * 0.56;
     const availableWidth = maxBoardWidth - boardPad * 2 - boardGap * (BOARD_SIZE - 1);
     const availableHeight = maxBoardHeight - boardPad * 2 - boardGap * (BOARD_SIZE - 1);
-    return Math.max(36, Math.min(76, Math.floor(Math.min(availableWidth / BOARD_SIZE, availableHeight / BOARD_SIZE))));
+    return Math.max(36, Math.min(92, Math.floor(Math.min(availableWidth / BOARD_SIZE, availableHeight / BOARD_SIZE))));
   }, [boardGap, boardPad, isMobile, sideAllowance, viewport.height, viewport.width]);
 
   const boardPixels = BOARD_SIZE * cellSize + boardGap * (BOARD_SIZE - 1);

@@ -45,7 +45,6 @@ export default function GemCell({
   const step = cellSize + boardGap;
   const fallPixels = gem.isFalling && gem.fallDistance > 0 ? gem.fallDistance * step : 0;
   const fallDuration = Math.min(0.46, 0.18 + gem.fallDistance * 0.052);
-  const idleDelay = ((row * 7 + col) % 9) * 0.22;
 
   const animClasses = [
     'neo-gem-cell',
@@ -98,7 +97,6 @@ export default function GemCell({
           '--fall-duration': `${fallDuration}s`,
           '--gem-glow': meta.glow,
           '--gem-accent': meta.accent,
-          '--idle-delay': `${idleDelay}s`,
           boxShadow: isSelected
             ? `0 0 0 2px #fff7d6, 0 0 22px ${meta.glow}, 0 0 42px ${meta.glow}, inset 0 0 18px rgba(255,255,255,0.28)`
             : isHint
@@ -118,7 +116,7 @@ export default function GemCell({
       {/* Ornate Metallic Frame */}
       <div className="neo-gem-frame" style={{ background: meta.frame }} />
 
-      {/* Artwork Container with Subtle Idle Float */}
+      {/* Artwork Container */}
       <div className="neo-gem-art-wrap">
         <img
           src={meta.icon}
@@ -126,24 +124,11 @@ export default function GemCell({
           draggable={false}
           className="neo-gem-img"
         />
-        <div
-          className="neo-gem-vignette"
-          style={{
-            boxShadow: `inset 0 0 10px rgba(0,0,0,0.55), inset 0 0 0 1px ${meta.accent}44`,
-          }}
-        />
       </div>
 
       {/* Gold Corner Filigree Accents */}
       <span className="neo-gem-corner tl" />
       <span className="neo-gem-corner br" />
-
-      {/* Kanji Spirit Badge on larger tiles */}
-      {cellSize >= 50 && (
-        <span className="neo-gem-kanji-badge" style={{ borderColor: `${meta.accent}66` }}>
-          {meta.jpName}
-        </span>
-      )}
 
       {/* Animated Glossy Lacquer Shine */}
       <div className="neo-gem-shine" />
